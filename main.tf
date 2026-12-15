@@ -132,6 +132,11 @@ resource "github_repository_ruleset" "edgar_parser_main" {
         context        = "Validate PR title"
         integration_id = 15368
       }
+
+      required_check {
+        context        = "check-schema-drift"
+        integration_id = 15368
+      }
     }
   }
 }
