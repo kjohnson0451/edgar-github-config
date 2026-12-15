@@ -134,6 +134,11 @@ resource "github_repository_ruleset" "edgar_parser_main" {
       }
 
       required_check {
+        context        = "lint-test"
+        integration_id = 15368
+      }
+
+      required_check {
         context        = "check-schema-drift"
         integration_id = 15368
       }
