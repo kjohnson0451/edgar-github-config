@@ -13,6 +13,7 @@ A "Protect main" branch ruleset on each repo:
 | `edgar-schemas`       | 24042851   | no deletion, no force-push, PR required (squash only), required checks: `validate-schema`, `Validate PR title`                     |
 | `edgar-pipeline`      | 24042888   | no deletion, no force-push, PR required (squash only), required checks: `validate-manifests`, `Validate PR title`                  |
 | `edgar-github-config` | 25307560   | no deletion, no force-push, PR required (squash only), required checks: `Validate PR title`                                        |
+| `edgar-docs`          | 30635348   | no deletion, no force-push, PR required (squash only), required checks: `Validate PR title`                                        |
 
 `edgar-schemas` also has a tag ruleset, "Protect version tags" (ID 25317209). It blocks deleting or moving any `v*` tag. Creating tags is still allowed, and there are no bypass actors. Consumers pin schema versions by tag, so a bad tag is fixed by cutting a new version.
 
@@ -21,7 +22,7 @@ Repo settings (merge methods, squash commit title, delete branch on merge, issue
 ## Files
 
 - `providers.tf`: Terraform and provider version requirements, GitHub provider config
-- `main.tf`: the six rulesets, the repo settings, and the shared `locals`
+- `main.tf`: the seven rulesets, the repo settings, and the shared `locals`
 - `.terraform.lock.hcl`: provider version lock, committed on purpose
 
 ## Prerequisites
@@ -68,6 +69,10 @@ terraform import github_repository_ruleset.edgar_pipeline_main edgar-pipeline:24
 # edgar-github-config
 terraform import github_repository.edgar_github_config edgar-github-config
 terraform import github_repository_ruleset.edgar_github_config_main edgar-github-config:25307560
+
+# edgar-docs
+terraform import github_repository.edgar_docs edgar-docs
+terraform import github_repository_ruleset.edgar_docs_main edgar-docs:30635348
 ```
 
 Then run `terraform plan` and confirm it's empty before applying anything.
