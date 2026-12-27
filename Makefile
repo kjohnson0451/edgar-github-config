@@ -1,5 +1,5 @@
 .PHONY: hooks
 
 hooks:
-	pip install pre-commit --break-system-packages
+	pipx install --force pre-commit
 	pre-commit install --install-hooks
