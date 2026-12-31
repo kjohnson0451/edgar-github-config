@@ -23,7 +23,8 @@ Repo settings (merge methods, squash commit title, delete branch on merge, issue
 ## Files
 
 - `providers.tf`: Terraform and provider version requirements, GitHub provider config
-- `main.tf`: the eight rulesets, the repo settings, and the shared `locals`
+- `locals.tf`: rule values shared by the branch rulesets
+- `edgar-*.tf`: one file per repo, with its settings and rulesets
 - `.terraform.lock.hcl`: provider version lock, committed on purpose
 
 ## Prerequisites
