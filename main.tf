@@ -195,6 +195,11 @@ resource "github_repository_ruleset" "edgar_api_main" {
       do_not_enforce_on_create             = false
 
       required_check {
+        context        = "build-test"
+        integration_id = 15368
+      }
+
+      required_check {
         context        = "Validate PR title"
         integration_id = 15368
       }
