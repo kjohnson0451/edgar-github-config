@@ -15,6 +15,7 @@ A "Protect main" branch ruleset on each repo:
 | `edgar-pipeline`      | 24042888   | no deletion, no force-push, PR required (squash only), required checks: `validate-manifests`, `Validate PR title`                  |
 | `edgar-github-config` | 25307560   | no deletion, no force-push, PR required (squash only), required checks: `Validate PR title`                                        |
 | `edgar-docs`          | 30635348   | no deletion, no force-push, PR required (squash only), required checks: `Validate PR title`                                        |
+| `edgar-store`         | 31037811   | no deletion, no force-push, PR required (squash only), required checks: `Validate PR title`                                        |
 
 `edgar-schemas` also has a tag ruleset, "Protect version tags" (ID 25317209). It blocks deleting or moving any `v*` tag. Creating tags is still allowed, and there are no bypass actors. Consumers pin schema versions by tag, so a bad tag is fixed by cutting a new version.
 
@@ -79,6 +80,10 @@ terraform import github_repository_ruleset.edgar_github_config_main edgar-github
 # edgar-docs
 terraform import github_repository.edgar_docs edgar-docs
 terraform import github_repository_ruleset.edgar_docs_main edgar-docs:30635348
+
+# edgar-store
+terraform import github_repository.edgar_store edgar-store
+terraform import github_repository_ruleset.edgar_store_main edgar-store:31037811
 ```
 
 Then run `terraform plan` and confirm it's empty before applying anything.
